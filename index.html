@@ -281,6 +281,13 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:"Nunito","Trebuch
   .site .dev { transform: scale(var(--k)); transform-origin: 0 0; }
   .phone { border-radius: 46px; padding: 14px; }
   .phone iframe { display: block; width: min(390px, calc(100vw - 64px)); height: min(780px, calc(100vh - 200px)); min-height: 560px; border: 0; border-radius: 32px; background: #fff; }
+  .site main.wide { max-width: 1040px; }
+  .pair { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: center; }
+  .pair figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+  .pair figcaption { color: var(--muted); font-size: 14px; text-align: center; max-width: 420px; }
+  .pair figcaption b { color: var(--fg); }
+  #mochi-device { display: block; width: min(480px, calc(100vw - 32px)); height: 410px; border: 0; background: transparent; }
+  @media (max-width: 560px) { #mochi-device { height: 300px; } }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .site .rst, .site .seg button { font: 600 14px var(--text); color: var(--accent); background: var(--panel); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
   .site .seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -333,20 +340,26 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:"Nunito","Trebuch
   </section>
 </main>
 
-<main id="pane-app" role="tabpanel" aria-labelledby="tab-app" hidden>
+<main id="pane-app" class="wide" role="tabpanel" aria-labelledby="tab-app" hidden>
   <header>
     <h1>Setting up a Mochi</h1>
     <p class="lede">The iPhone app, as a web page. It connects to pretend Mochis named Pip and Biscuit instead of Bluetooth.</p>
   </header>
-  <div class="stage"><div class="shell phone"><iframe id="appframe" title="Mochi iPhone app" data-src="app/index.html"></iframe></div></div>
+  <div class="pair">
+    <figure><div class="shell phone"><iframe id="appframe" title="Mochi iPhone app" data-src="app/index.html?v=2"></iframe></div>
+      <figcaption>The parent app</figcaption></figure>
+    <figure class="devcol"><iframe id="mochi-device" title="Pip's Mochi, live" data-src="device/live.html?v=4"></iframe>
+      <figcaption><b>Pip's Mochi, live.</b> Open Pip in the app and change a task: its Habits list changes straight away.</figcaption></figure>
+  </div>
   <section>
     <h2>Try these</h2>
     <table>
       <tr><td>Pairing</td><td>Pairing and the list of Mochis</td></tr>
       <tr><td>Today</td><td>Today's progress and battery</td></tr>
       <tr><td>Set up</td><td>Editing tasks and the daily schedule</td></tr>
+      <tr><td>Live device</td><td>Pip is the Mochi beside the phone, with the new Mochi screens. The app's tasks are its Habits. Biscuit stays pretend.</td></tr>
     </table>
-    <p class="note">Changes you make to Pip and Biscuit stay only in your browser, and the device demo doesn't hear them (that needs Bluetooth and the real hardware).</p>
+    <p class="note">Here the app talks to Pip's Mochi inside the page instead of over Bluetooth. Nothing is saved: reloading the page starts both over.</p>
   </section>
 </main>
 </div>
@@ -712,7 +725,7 @@ tutStart();
     var panes = { dev: document.getElementById('pane-dev'), app: document.getElementById('pane-app') };
     function show(k) {
       for (var t in tabs) { tabs[t].setAttribute('aria-selected', String(t === k)); panes[t].hidden = t !== k; }
-      if (k === 'app') { var f = document.getElementById('appframe'); if (!f.src) f.src = f.dataset.src; }
+      if (k === 'app') ['mochi-device', 'appframe'].forEach(function (id) { var f = document.getElementById(id); if (!f.src) f.src = f.dataset.src; });
       try { history.replaceState(null, '', k === 'app' ? '#app' : '#device'); } catch (e) {}
       fit();
     }
