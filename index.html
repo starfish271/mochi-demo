@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mochi – Wearable Prototype</title>
+<title>Mochi Demo</title>
 <style>
 :root{--bg:#f4f0ff;--fg:#3b2a6b;--card:#fff;--line:#d9ccff;--acc:#8b5cf6;--pink:#ff7ac8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1636;--fg:#e9e0ff;--card:#2b2150;--line:#4b3a8a}}
@@ -250,23 +250,107 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:"Nunito","Trebuch
 .abf::before{left:-4px;transform-origin:100% 50%}.abf::after{left:5px;transform-origin:0 50%}
 @keyframes aflap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
 @media (prefers-reduced-motion:reduce){.amb{display:none}}
-</style></head><body>
-<div>
- <div class="dev"><div class="scr"><div id="view"></div><div id="toast"></div></div>
- </div>
-</div>
-<div class="panel">
- <h2>🐣 Mochi prototype · 280×240</h2>
- <p><button class="rst" id="demo">▶ Start demo</button></p>
- <div>A guided tutorial runs first (practice only, nothing is saved). Tap <b>?</b> on the home screen or “Replay tutorial” to see it again. Tap the screen. Optional keyboard: ← → move, Enter select, hold Enter = home.</div>
- <h3>Main menu layout</h3><div class="seg" id="sm"><button data-v="grid" class="on">Icons</button><button data-v="list">List</button><button data-v="car">Carousel</button></div>
- <h3>Shop &amp; Dress-up layout</h3><div class="seg" id="si"><button data-v="list" class="on">List</button><button data-v="grid">Icons</button><button data-v="car">Carousel</button></div>
- <h3>Testing tools</h3><div class="seg"><button id="t1">+50 stars</button><button id="t2">+40 XP</button><button id="t3">Skip to Adult</button><button id="t4">Surprise anim</button><button id="t5">Needy Mochi</button><button id="t6">Fill needs</button><button id="t7">Replay tutorial</button></div>
- <h3>Try this</h3>
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+  /* Page layout matching the old device demo: header, the device in the middle, controls and notes below. */
+  :root {
+    --bg: #F4F1FA; --fg: #04193F; --muted: #535C78; --panel: #FFFFFF; --line: #DCD5EC; --card: #FFFFFF;
+    --accent: #780BF7; --acc: #780BF7; --shell: #2A2F45; --shell-hi: #3B415C;
+    --display: "Space Grotesk", system-ui, sans-serif; --text: "Inter", system-ui, sans-serif; --k: 2;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #12121C; --fg: #EDEBF7; --muted: #A9A6C2; --panel: #1C1C2A; --line: #2E2D42; --card: #1C1C2A;
+    --accent: #B98CFF; --acc: #B98CFF; --shell: #0A0B12; --shell-hi: #23263A; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #12121C; --fg: #EDEBF7; --muted: #A9A6C2; --panel: #1C1C2A; --line: #2E2D42; --card: #1C1C2A;
+    --accent: #B98CFF; --acc: #B98CFF; --shell: #0A0B12; --shell-hi: #23263A; color-scheme: dark }
+  html, body { overflow-x: hidden; }
+  body { display: block !important; background: var(--bg) !important; color: var(--fg) !important; font: 15px/1.5 var(--text) !important;
+    padding: 20px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)) !important; margin: 0; }
+  .site main { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; }
+  .site h1 { font: 700 26px/1.2 var(--display); margin: 0; text-wrap: balance; }
+  .site .lede { color: var(--muted); margin: 4px 0 0; }
+  .tabs { max-width: 760px; margin: 0 auto 22px; display: flex; gap: 6px; padding: 5px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; width: max-content; max-width: 100%; }
+  .tabs button { font: 600 15px var(--text); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+  .tabs button:focus-visible, .controls button:focus-visible, .site td button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .stage { display: flex; align-items: center; justify-content: center; min-width: 0; }
+  .shell { background: linear-gradient(160deg, var(--shell-hi), var(--shell)); padding: clamp(8px, 2.5vw, 18px); border-radius: 34px; box-shadow: 0 18px 40px rgba(4, 25, 63, .25); }
+  .fit { width: calc(280px * var(--k)); height: calc(240px * var(--k)); overflow: hidden; border-radius: 8px; }
+  .site .dev { transform: scale(var(--k)); transform-origin: 0 0; }
+  .phone { border-radius: 46px; padding: 14px; }
+  .phone iframe { display: block; width: min(390px, calc(100vw - 64px)); height: min(780px, calc(100vh - 200px)); min-height: 560px; border: 0; border-radius: 32px; background: #fff; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .site .rst, .site .seg button { font: 600 14px var(--text); color: var(--accent); background: var(--panel); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .site .seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .site .seg { gap: 8px; }
+  .site section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .site h2 { font: 700 16px/1.3 var(--display); margin: 0 0 8px; }
+  .site .h2b { margin-top: 14px; }
+  .site table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .site td { padding: 8px 8px 8px 0; vertical-align: middle; border-top: 1px solid var(--line); }
+  .site table tr:first-child td { border-top: 0; }
+  .site td:first-child { white-space: nowrap; font-weight: 600; width: 1%; padding-right: 16px; }
+  .site ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+  .site .note { color: var(--muted); font-size: 13px; margin: 0; }
+  @media (max-width: 560px) { .site td:first-child { white-space: normal; width: 34%; } }
+</style>
+</head><body>
+<div class="site">
+<nav class="tabs" role="tablist" aria-label="Demos">
+  <button role="tab" id="tab-dev" aria-selected="true" aria-controls="pane-dev">Mochi device</button>
+  <button role="tab" id="tab-app" aria-selected="false" aria-controls="pane-app">Mochi iPhone app</button>
+</nav>
+
+<main id="pane-dev" role="tabpanel" aria-labelledby="tab-dev">
+  <header>
+    <h1>🐣 Mochi prototype · 280×240</h1>
+    <p class="lede">A guided tutorial runs first (practice only, nothing is saved). Tap <b>?</b> on the home screen or “Replay tutorial” to see it again. Tap the screen. Optional keyboard: ← → move, Enter select, hold Enter = home.</p>
+  </header>
+
+  <div class="stage"><div class="shell"><div class="fit" id="fit">
+    <div class="dev"><div class="scr"><div id="view"></div><div id="toast"></div></div>
+    </div>
+  </div></div></div>
+
+  <div class="controls" aria-label="Demo controls"><button class="rst" id="demo">▶ Start demo</button> <button class="rst" id="ap">📱 Mom approves (0)</button> <button class="rst" id="rst">↺ Reset &amp; restart demo</button> <button class="rst" id="free">Free play (fresh)</button></div>
+
+  <section>
+    <table>
+      <tr><td>Main menu layout</td><td><div class="seg" id="sm"><button data-v="grid" class="on">Icons</button><button data-v="list">List</button><button data-v="car">Carousel</button></div></td></tr>
+      <tr><td>Shop &amp; Dress-up layout</td><td><div class="seg" id="si"><button data-v="list" class="on">List</button><button data-v="grid">Icons</button><button data-v="car">Carousel</button></div></td></tr>
+      <tr><td>Testing tools</td><td><div class="seg"><button id="t1">+50 stars</button><button id="t2">+40 XP</button><button id="t3">Skip to Adult</button><button id="t4">Surprise anim</button><button id="t5">Needy Mochi</button><button id="t6">Fill needs</button><button id="t7">Replay tutorial</button></div></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Try this</h2>
+    
  <ul><li>Habits → Brush / Bedtime / Homework (sped up), (stars + XP arrive right away; “Mom approves” only confirms it)</li><li>Shop &amp; Dress up: 96 accessories in 6 categories (hats, glasses, neckwear, hand items, overhead, effects)</li><li>Shop &amp; Worlds show tiers; Ultra Rare items are gray “???” until bought</li><li>Reach Adult → Growth → Hatch a new friend → see Trophies</li><li>Worlds are alive: each has its own moving details (fireflies, snow, bubbles, drifting clouds…). Menu: swipe or tap ‹ › for page 2 → Games (Math, gets harder as Mochi levels up; first 3 rounds a day earn stars + XP)</li><li>Pets: Adopt a pet with stars; your buddy walks with Mochi. Packs: pick a category, then collect a character + world + item + pet for bonus XP</li><li>Care (from the Menu): Feed (buy food with stars), Bath (soap → scrub → rinse), Play (tap Mochi, or one of 3 random mini-games: stars, bubbles, Mochi Says). Energy refills during the Bedtime habit.</li><li>Habits boost Mochi too: brushing = clean, bedtime = energy, homework = happy. Needs never drop below 20 and nothing is lost.</li><li>Mochi does surprise animations on Home; tap him too</li></ul>
- <h3>Placeholders</h3><div style="font-size:12px">Star rewards, prices and XP are test values, not decisions.</div>
- <p><button class="rst" id="ap">📱 Mom approves (0)</button> <button class="rst" id="rst">↺ Reset &amp; restart demo</button> <button class="rst" id="free">Free play (fresh)</button></p>
+    <h2 class="h2b">Placeholders</h2>
+    <p class="note">Star rewards, prices and XP are test values, not decisions.</p>
+  </section>
+</main>
+
+<main id="pane-app" role="tabpanel" aria-labelledby="tab-app" hidden>
+  <header>
+    <h1>Setting up a Mochi</h1>
+    <p class="lede">The iPhone app, as a web page. It connects to pretend Mochis named Pip and Biscuit instead of Bluetooth.</p>
+  </header>
+  <div class="stage"><div class="shell phone"><iframe id="appframe" title="Mochi iPhone app" data-src="app/index.html"></iframe></div></div>
+  <section>
+    <h2>Try these</h2>
+    <table>
+      <tr><td>Pairing</td><td>Pairing and the list of Mochis</td></tr>
+      <tr><td>Today</td><td>Today's progress and battery</td></tr>
+      <tr><td>Set up</td><td>Editing tasks and the daily schedule</td></tr>
+    </table>
+    <p class="note">Changes you make to Pip and Biscuit stay only in your browser, and the device demo doesn't hear them (that needs Bluetooth and the real hardware).</p>
+  </section>
+</main>
 </div>
+
 <script>
 const $=s=>document.querySelector(s);
 const HAB=[{id:'teeth',n:'Brush teeth',i:'i_clip',r:10,x:20,a:'brush',bg:'bath'},{id:'sleep',n:'Bedtime',i:'i_clip',r:10,x:20,a:'sleep',bg:'bed'},{id:'hw',n:'Homework',i:'i_clip',r:15,x:25,a:'hw',bg:'school'}];
@@ -606,7 +690,7 @@ function tutPlace(){if(!TU.on)return;const s=TS[TU.i],b=$('#tban'),g=$('#trg'),v
  let sc=1;if(!s.nb){const bh=b.offsetHeight+12;sc=Math.max(.6,Math.min(1,(240-bh)/240))}
  v.style.transformOrigin='50% 0';v.style.transform=sc<1?'scale('+sc+')':'';v.style.borderRadius=sc<1?'12px':'';v.style.overflow=sc<1?'hidden':'';
  const base=$('.scr').getBoundingClientRect(),el=!TU.scn&&s.hl?s.hl():null;
- if(el){const r=el.getBoundingClientRect();g.style.display='block';g.style.left=(r.left-base.left-3)+'px';g.style.top=(r.top-base.top-3)+'px';g.style.width=(r.width+6)+'px';g.style.height=(r.height+6)+'px'}else g.style.display='none'}
+ if(el){const r=el.getBoundingClientRect(),K=base.width/280||1;g.style.display='block';g.style.left=((r.left-base.left)/K-3)+'px';g.style.top=((r.top-base.top)/K-3)+'px';g.style.width=(r.width/K+6)+'px';g.style.height=(r.height/K+6)+'px'}else g.style.display='none'}
 function chk(){const k=TU.tk;k[0]=k[0]||(['habits','brush','sleep','hw','cele'].includes(S.scr)?1:0);k[1]=k[1]||((Object.keys(S.done).length||Object.keys(S.pend).length)?1:0);k[2]=k[2]||((k[1]&&S.scr=='home')?1:0);k[3]=k[3]||(S.owned.length?1:0);k[4]=k[4]||(Object.values(S.eq).some(id=>S.owned.includes(id))?1:0)}
 function tutEvt(){if(!TU.on||TU.nav)return;const s=TS[TU.i];if(!s)return;if(TU.ch)chk();
  if(s.w&&s.w()){if(!s.hold&&TU.pend!=TU.i){const i=TU.i;TU.pend=i;setTimeout(()=>{if(TU.on&&TU.i==i&&TU.pend==i)tutGo(i+1)},700)}tutDraw();return}
@@ -620,6 +704,31 @@ $('#view').addEventListener('click',e=>{const t=e.target;if(!TU.on){if(t.closest
 setInterval(tutPlace,300);
 $('#t7').onclick=tutStart;
 tutStart();
-</script></body></html>
+</script>
+<script>
+  // Tabs, and sizing the 280x240 screen up to fill the device frame (twice size on wide screens).
+  (function () {
+    var tabs = { dev: document.getElementById('tab-dev'), app: document.getElementById('tab-app') };
+    var panes = { dev: document.getElementById('pane-dev'), app: document.getElementById('pane-app') };
+    function show(k) {
+      for (var t in tabs) { tabs[t].setAttribute('aria-selected', String(t === k)); panes[t].hidden = t !== k; }
+      if (k === 'app') { var f = document.getElementById('appframe'); if (!f.src) f.src = f.dataset.src; }
+      try { history.replaceState(null, '', k === 'app' ? '#app' : '#device'); } catch (e) {}
+      fit();
+    }
+    tabs.dev.onclick = function () { show('dev'); };
+    tabs.app.onclick = function () { show('app'); };
+    document.querySelector('.tabs').addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var k = tabs.dev.getAttribute('aria-selected') === 'true' ? 'app' : 'dev'; show(k); tabs[k].focus(); e.stopPropagation(); }
+    });
+    function fit() {
+      var room = Math.min(760, document.documentElement.clientWidth - 32) - 2 * Math.min(18, Math.max(8, innerWidth * .025));
+      document.documentElement.style.setProperty('--k', Math.max(1, Math.min(2, room / 280)).toFixed(3));
+    }
+    addEventListener('resize', fit); fit();
+    if (location.hash === '#app') show('app');
+  })();
+</script>
+</body></html>
 
 </body></html>
