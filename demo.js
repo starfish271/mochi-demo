@@ -17,7 +17,7 @@
     app: { icon: '📱', title: 'The parent app', text: "Parents pick their child's habits here. Try it with Pip, a pretend child: change a habit and Pip's Mochi updates straight away.", other: '🧒 Play with Mochi' }
   };
   ['dev', 'app'].forEach(function (k) { if (D[k]) for (var w in D[k]) WORDS[k][w] = D[k][w]; });
-  var DEMO = 'demo.html?embed';
+  var DEMO = 'demo.html?embed&v=2';
 
   var css = document.createElement('style');
   css.textContent = [
